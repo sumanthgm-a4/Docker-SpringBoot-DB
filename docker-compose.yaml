@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    restart: always
+    ports:
+      - 9090:8080
+    depends_on:
+      - mysqldb
+
+  mysqldb:
+    platform: linux/x86_64
+    image: "mysql:latest"
+    restart: always
+    environment:
+      MYSQL_DATABASE: docker_webapp
+      MYSQL_ROOT_PASSWORD: sum93917
+      MYSQL_USER: sum
+      MYSQL_PASSWORD: sum93917
+    ports:
+      - "3307:3306"
+#     networks:
+#       - my-network
+
+# networks:
+#   my-network:
+#     driver: bridge

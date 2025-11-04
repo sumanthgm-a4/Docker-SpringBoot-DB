@@ -1,0 +1,15 @@
+spring:
+    application:
+        name: docker-webapp-with-database
+
+    datasource:
+        url: jdbc:mysql://mysqldb:3306/docker_webapp
+        username: sum
+        password: sum93917
+
+    jpa:
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                dialect: org.hibernate.dialect.MySQL8Dialect
